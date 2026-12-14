@@ -7,6 +7,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
-  checks:
+  check:
     uses: Malix-Labs/CIX/.github/workflows/check.yml@main
+    secrets: inherit # zizmor: ignore[secrets-inherit]
