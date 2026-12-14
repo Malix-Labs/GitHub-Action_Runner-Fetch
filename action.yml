@@ -1,0 +1,125 @@
+name: "GitHub Action - Runner Fetch"
+description: "GitHub Action to Fetch Information and Monitor its Runner"
+author: "Alix Brunet (Malix)"
+
+branding:
+  icon: cpu
+  color: blue
+
+inputs:
+  disk-tree:
+    description: "Build recursive directory tree with dust."
+    default: "true"
+  monitor-cpu:
+    description: "Monitor CPU utilization and performance metrics."
+    default: "true"
+  monitor-memory:
+    description: "Monitor memory (RAM) usage and kernel OOM events."
+    default: "true"
+  monitor-disk:
+    description: "Monitor disk space consumption."
+    default: "false"
+  monitor-network:
+    description: "Monitor network I/O throughput (RX/TX bytes)."
+    default: "false"
+  monitor-disk-io:
+    description: "Monitor disk I/O throughput and read/write rates."
+    default: "false"
+  monitor-swap:
+    description: "Monitor swap space usage and paging."
+    default: "false"
+  monitor-gpu:
+    description: "Monitor GPU utilization and VRAM (optional boolean; auto-detects nvidia-smi if omitted)."
+    default: ""
+  sample-interval:
+    description: "Telemetry sampling interval in seconds."
+    default: "2"
+  export-prometheus:
+    description: "Generate standard OpenMetrics / Prometheus (.prom) metrics file."
+    default: "true"
+  enable-summary:
+    description: "Write detailed telemetry markdown to GitHub Actions Step Summary ($GITHUB_STEP_SUMMARY)."
+    default: "true"
+  phase-start:
+    description: "Mark the beginning of a named execution phase."
+    default: ""
+  phase-end:
+    description: "Mark the completion of a named execution phase."
+    default: ""
+  milestone:
+    description: "Record an instantaneous workflow milestone or point event."
+    default: ""
+
+outputs:
+  environment:
+    description: "JSON document containing OS, distro, kernel, architecture, hostname, runner name, and uptime."
+  cpu:
+    description: "JSON document containing lscpu architecture, cores, threads, and cache details."
+  storage:
+    description: "JSON document containing lsblk block devices, partitions, filesystem formats, total and free space."
+  hardware:
+    description: "JSON document containing lshw system motherboard and RAM topology."
+  disk_tree_path:
+    description: "Path to the JSON file containing the full filesystem tree with directory and file sizes."
+  artifact_name:
+    description: "Deterministic name of the disk tree artifact."
+  summary:
+    description: "JSON document containing aggregate resource utilization metrics and autopsy data."
+  peak_memory_mb:
+    description: "Peak RAM usage in megabytes during the job."
+  avg_cpu_percent:
+    description: "Average CPU utilization percentage during the job."
+  disk_consumed_mb:
+    description: "Net disk space consumed in megabytes during the job."
+  oom_detected:
+    description: "Boolean indicating whether a kernel Out-Of-Memory (OOM) or resource exhaustion kill occurred across Linux, macOS, or Windows."
+  phase_name:
+    description: "Name of the ended phase."
+  phase_duration_seconds:
+    description: "Duration of the phase in seconds."
+  phase_peak_memory_mb:
+    description: "Peak RAM usage in megabytes during the phase."
+  phase_avg_cpu_percent:
+    description: "Average CPU utilization percentage during the phase."
+  phase_disk_consumed_mb:
+    description: "Net disk space consumed in megabytes during the phase."
+  milestone_name:
+    description: "Name of the recorded milestone."
+  milestone_timestamp:
+    description: "Unix epoch timestamp of the milestone."
+  milestone_memory_mb:
+    description: "RAM usage in megabytes at the milestone."
+  milestone_cpu_percent:
+    description: "CPU utilization percentage at the milestone."
+  milestone_disk_free_mb:
+    description: "Free disk space in megabytes at the milestone."
+  peak_swap_mb:
+    description: "Peak swap usage in megabytes during the job."
+  network_rx_mb:
+    description: "Total network data received in megabytes during the job."
+  network_tx_mb:
+    description: "Total network data transmitted in megabytes during the job."
+  disk_read_mb:
+    description: "Total disk data read in megabytes during the job."
+  disk_write_mb:
+    description: "Total disk data written in megabytes during the job."
+  peak_gpu_percent:
+    description: "Peak GPU core utilization percentage during the job."
+  peak_vram_mb:
+    description: "Peak GPU VRAM usage in megabytes during the job."
+  summary_table:
+    description: "Markdown table summarizing runner resource baseline, peak, and final metrics."
+  summary_markdown:
+    description: "Complete rendered Markdown telemetry report including tables, duration, and notices."
+  resource_chart_mermaid:
+    description: "Mermaid source code for the Resource Utilization Timeline XY chart."
+  io_chart_mermaid:
+    description: "Mermaid source code for the I/O Throughput Timeline XY chart."
+  gantt_mermaid:
+    description: "Mermaid source code for the Workflow Phases and Milestones Gantt chart."
+
+runs:
+  using: "node24"
+  main: "src/main.js"
+  post: "src/post.js"
+  post-if: "always()"
