@@ -31,6 +31,8 @@ on:
         required: false
         type: string
 
+permissions: {}
+
 env:
   GITHUB_TOKEN: ${{ github.token }}
   VARS_JSON: ${{ toJSON(vars) }}
@@ -39,47 +41,71 @@ jobs:
   sh:
     if: ${{ inputs.shell == 'sh' }}
     runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
     # environment: ${{ inputs.environment }}
     timeout-minutes: ${{ fromJSON(inputs.timeout-minutes) }}
     continue-on-error: ${{ inputs.continue-on-error }}
     steps:
       - if: ${{ inputs.checkout }}
-        uses: actions/checkout@v7
-      - run: ${{ inputs.run }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: eval "$RUN_SCRIPT"
         shell: sh
+        env:
+          RUN_SCRIPT: ${{ inputs.run }}
 
   bash:
     if: ${{ inputs.shell == 'bash' }}
     runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
     # environment: ${{ inputs.environment }}
     timeout-minutes: ${{ fromJSON(inputs.timeout-minutes) }}
     continue-on-error: ${{ inputs.continue-on-error }}
     steps:
       - if: ${{ inputs.checkout }}
-        uses: actions/checkout@v7
-      - run: ${{ inputs.run }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: eval "$RUN_SCRIPT"
         shell: bash
+        env:
+          RUN_SCRIPT: ${{ inputs.run }}
 
   pwsh:
     if: ${{ inputs.shell == 'pwsh' }}
     runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
     # environment: ${{ inputs.environment }}
     timeout-minutes: ${{ fromJSON(inputs.timeout-minutes) }}
     continue-on-error: ${{ inputs.continue-on-error }}
     steps:
       - if: ${{ inputs.checkout }}
-        uses: actions/checkout@v7
-      - run: ${{ inputs.run }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: Invoke-Expression $env:RUN_SCRIPT
         shell: pwsh
+        env:
+          RUN_SCRIPT: ${{ inputs.run }}
 
   cmd:
     if: ${{ inputs.shell == 'cmd' }}
     runs-on: ${{ inputs.runs-on }}
+    permissions:
+      contents: read
     # environment: ${{ inputs.environment }}
     timeout-minutes: ${{ fromJSON(inputs.timeout-minutes) }}
     continue-on-error: ${{ inputs.continue-on-error }}
     steps:
       - if: ${{ inputs.checkout }}
-        uses: actions/checkout@v7
-      - run: ${{ inputs.run }}
-        shell: cmd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: cmd /c $env:RUN_SCRIPT
+        shell: pwsh
+        env:
+          RUN_SCRIPT: ${{ inputs.run }}
