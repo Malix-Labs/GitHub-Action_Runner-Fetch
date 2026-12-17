@@ -70,8 +70,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.oom_detected) {
-  console.error('Error: OOM not detected');
-  process.exit(1);
+	console.error('Error: OOM not detected');
+	process.exit(1);
 }
 "
 echo "Test 3 PASSED."
@@ -99,10 +99,10 @@ const start = 1789000000;
 const stream = fs.createWriteStream('$RUN_DIR/runner-fetch/samples.tsv');
 stream.write('epoch\tcpu_user\tcpu_system\tcpu_steal\tcpu_iowait\tcpu_total\tmem_used_mb\tmem_avail_mb\tdisk_free_mb\toom_kills\n');
 for (let i = 0; i < 15000; i++) {
-  const t = start + i * 2;
-  const cpu = (i === 7500) ? 100 : (20 + (i % 30));
-  const mem = (i === 7500) ? 10000 : 4000;
-  stream.write(\`\${t}\t10\t10\t0\t0\t\${cpu}\t\${mem}\t8000\t50000\t0\n\`);
+	const t = start + i * 2;
+	const cpu = (i === 7500) ? 100 : (20 + (i % 30));
+	const mem = (i === 7500) ? 10000 : 4000;
+	stream.write(\`\${t}\t10\t10\t0\t0\t\${cpu}\t\${mem}\t8000\t50000\t0\n\`);
 }
 stream.end();
 "
@@ -382,12 +382,12 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!Array.isArray(summary.phases) || summary.phases.length !== 2) {
-  console.error('Error: summary.phases does not contain 2 phases:', summary.phases);
-  process.exit(1);
+	console.error('Error: summary.phases does not contain 2 phases:', summary.phases);
+	process.exit(1);
 }
 if (summary.phases[0].name !== 'Setup' || summary.phases[1].name !== 'Build') {
-  console.error('Error: Phase names mismatch:', summary.phases);
-  process.exit(1);
+	console.error('Error: Phase names mismatch:', summary.phases);
+	process.exit(1);
 }
 "
 echo "Test 12 PASSED."
@@ -421,8 +421,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (summary.job_offset_seconds !== 45) {
-  console.error('Error: Expected job_offset_seconds 45, got:', summary.job_offset_seconds);
-  process.exit(1);
+	console.error('Error: Expected job_offset_seconds 45, got:', summary.job_offset_seconds);
+	process.exit(1);
 }
 "
 echo "Test 13 PASSED."
@@ -452,8 +452,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.storage_baseline || summary.storage_baseline.preinstalled_bloat_percent !== 40) {
-  console.error('Error: storage_baseline missing or incorrect in summary.json:', summary.storage_baseline);
-  process.exit(1);
+	console.error('Error: storage_baseline missing or incorrect in summary.json:', summary.storage_baseline);
+	process.exit(1);
 }
 "
 echo "Test 14 PASSED."
@@ -493,8 +493,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.swap || summary.swap.peak_mb !== 350 || summary.swap.initial_mb !== 120 || summary.swap.final_mb !== 210 || summary.swap.total_mb !== 2048) {
-  console.error('Error: Swap metrics missing or incorrect in summary.json:', summary.swap);
-  process.exit(1);
+	console.error('Error: Swap metrics missing or incorrect in summary.json:', summary.swap);
+	process.exit(1);
 }
 "
 echo "Test 15 PASSED."
@@ -540,8 +540,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.network || summary.network.rx_mb !== 220 || summary.network.tx_mb !== 60) {
-  console.error('Error: Network metrics missing or incorrect in summary.json:', summary.network);
-  process.exit(1);
+	console.error('Error: Network metrics missing or incorrect in summary.json:', summary.network);
+	process.exit(1);
 }
 "
 echo "Test 16 PASSED."
@@ -587,8 +587,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.disk_io || summary.disk_io.read_mb !== 450 || summary.disk_io.write_mb !== 400) {
-  console.error('Error: Disk I/O metrics missing or incorrect in summary.json:', summary.disk_io);
-  process.exit(1);
+	console.error('Error: Disk I/O metrics missing or incorrect in summary.json:', summary.disk_io);
+	process.exit(1);
 }
 "
 echo "Test 17 PASSED."
@@ -646,8 +646,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.gpu || summary.gpu.peak_percent !== 95 || summary.gpu.average_percent !== 50 || summary.gpu.peak_vram_mb !== 8192 || summary.gpu.total_vram_mb !== 16384) {
-  console.error('Error: GPU metrics missing or incorrect in summary.json:', summary.gpu);
-  process.exit(1);
+	console.error('Error: GPU metrics missing or incorrect in summary.json:', summary.gpu);
+	process.exit(1);
 }
 "
 # Sub-test 18b: Explicit monitor-gpu=true without nvidia-smi emits warning
@@ -778,8 +778,8 @@ const subContent = rootIdx !== -1 ? content.slice(rootIdx) : content;
 const ganttIdx = subContent.indexOf('gantt\n');
 const chartIdx = subContent.indexOf('### Resource Utilization Timeline');
 if (ganttIdx === -1 || chartIdx === -1 || ganttIdx > chartIdx) {
-  console.error('Error: Gantt chart must precede the Resource Utilization Timeline chart. ganttIdx:', ganttIdx, 'chartIdx:', chartIdx);
-  process.exit(1);
+	console.error('Error: Gantt chart must precede the Resource Utilization Timeline chart. ganttIdx:', ganttIdx, 'chartIdx:', chartIdx);
+	process.exit(1);
 }
 "
 
@@ -787,16 +787,16 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!Array.isArray(summary.milestones) || summary.milestones.length !== 1) {
-  console.error('Error: summary.milestones invalid:', summary.milestones);
-  process.exit(1);
+	console.error('Error: summary.milestones invalid:', summary.milestones);
+	process.exit(1);
 }
 if (summary.milestones[0].name !== 'Cache Restored' || summary.milestones[0].memory_mb !== 2500) {
-  console.error('Error: milestone content mismatch:', summary.milestones[0]);
-  process.exit(1);
+	console.error('Error: milestone content mismatch:', summary.milestones[0]);
+	process.exit(1);
 }
 if (!Array.isArray(summary.phases) || summary.phases.length !== 1 || summary.phases[0].name !== 'Setup') {
-  console.error('Error: summary.phases invalid:', summary.phases);
-  process.exit(1);
+	console.error('Error: summary.phases invalid:', summary.phases);
+	process.exit(1);
 }
 "
 echo "Test 19 PASSED."
@@ -906,7 +906,7 @@ fi
 # Verify netstat -e parsing logic in monitor.sh
 MOCK_NETSTAT="Interface Statistics
 
-                           Received            Sent
+		Received            Sent
 
 Bytes                    3145728000         1048576000
 Unicast packets           12345678          8765432
@@ -1022,8 +1022,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.oom_detected) {
-  console.error('Error: summary.oom_detected false on macOS Jetsam');
-  process.exit(1);
+	console.error('Error: summary.oom_detected false on macOS Jetsam');
+	process.exit(1);
 }
 "
 
@@ -1036,11 +1036,11 @@ cat <<'EOF_MOCK' >"$RUN_DIR/bin/wevtutil"
 #!/bin/sh
 cat <<'EOF_WEVT'
 Event[0]:
-  Log Name: System
-  Source: Microsoft-Windows-Resource-Exhaustion-Detector
-  Date: 2026-10-04T12:00:00.000
-  Event ID: 2004
-  Description:
+	Log Name: System
+	Source: Microsoft-Windows-Resource-Exhaustion-Detector
+	Date: 2026-10-04T12:00:00.000
+	Event ID: 2004
+	Description:
 Windows successfully diagnosed a low virtual memory condition. The following programs consumed the most virtual memory: cargo.exe (1234) consumed 4500000000 bytes.
 EOF_WEVT
 EOF_MOCK
@@ -1066,8 +1066,8 @@ node -e "
 const fs = require('fs');
 const summary = JSON.parse(fs.readFileSync('$RUN_DIR/runner-fetch/summary.json', 'utf8'));
 if (!summary.oom_detected) {
-  console.error('Error: summary.oom_detected false on Windows Event 2004');
-  process.exit(1);
+	console.error('Error: summary.oom_detected false on Windows Event 2004');
+	process.exit(1);
 }
 "
 
@@ -1304,14 +1304,14 @@ const sub11Idx = content.indexOf("Sub1.1");
 const sub12Idx = content.indexOf("Sub1.2");
 
 if (act1Start === -1 || sub11Idx === -1 || sub12Idx === -1) {
-  console.error("Error: Phases missing in summary:", { summaryPath, act1Start, sub11Idx, sub12Idx, length: content.length });
-  process.exit(1);
+	console.error("Error: Phases missing in summary:", { summaryPath, act1Start, sub11Idx, sub12Idx, length: content.length });
+	process.exit(1);
 }
 
 const scopedSectionIdx = content.indexOf("### Scoped Actions & Milestones");
 if (scopedSectionIdx === -1) {
-  console.error("Error: Scoped Actions & Milestones section missing");
-  process.exit(1);
+	console.error("Error: Scoped Actions & Milestones section missing");
+	process.exit(1);
 }
 
 const scopedContent = content.slice(scopedSectionIdx);
@@ -1321,8 +1321,8 @@ const scopedSub12Idx = scopedContent.indexOf("Sub1.2");
 const act1CloseIdx = scopedContent.lastIndexOf("</details>");
 
 if (scopedSub11Idx < scopedAct1Idx || scopedSub12Idx < scopedAct1Idx || scopedSub12Idx > act1CloseIdx) {
-  console.error("Error: Sub-actions are not properly enclosed inside Action1 details block");
-  process.exit(1);
+	console.error("Error: Sub-actions are not properly enclosed inside Action1 details block");
+	process.exit(1);
 }
 
 console.log("Tree hierarchy verified: Sub-actions enclosed inside parent action.");

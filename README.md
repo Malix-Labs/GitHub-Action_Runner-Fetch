@@ -27,28 +27,28 @@ GitHub Action to inspect and continuously monitor GitHub Actions runner VMs.
 
 ```yaml
 steps:
-  - name: Fetch & Monitor Runner
-    id: fetch
-    uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
-    with:
-      monitor-cpu: true
-      monitor-memory: true
-      monitor-disk: false
-      disk-tree: true
-      sample-interval: 2
-      export-prometheus: true
+	- name: Fetch & Monitor Runner
+		id: fetch
+		uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
+		with:
+			monitor-cpu: true
+			monitor-memory: true
+			monitor-disk: false
+			disk-tree: true
+			sample-interval: 2
+			export-prometheus: true
 
-  - name: Your Real CI Workload
-    run: |
-      echo "Running build and test steps..."
-      cargo build --release
+	- name: Your Real CI Workload
+		run: |
+			echo "Running build and test steps..."
+			cargo build --release
 
-  - name: Inspect Runner Telemetry
-    if: always()
-    run: |
-      echo "Peak Memory: ${{ steps.fetch.outputs.peak_memory_mb }} MB"
-      echo "Avg CPU: ${{ steps.fetch.outputs.avg_cpu_percent }}%"
-      echo "OOM Detected: ${{ steps.fetch.outputs.oom_detected }}"
+	- name: Inspect Runner Telemetry
+		if: always()
+		run: |
+			echo "Peak Memory: ${{ steps.fetch.outputs.peak_memory_mb }} MB"
+			echo "Avg CPU: ${{ steps.fetch.outputs.avg_cpu_percent }}%"
+			echo "OOM Detected: ${{ steps.fetch.outputs.oom_detected }}"
 ```
 
 ### Multi-Call Phase Tracking & Milestone Profiling
@@ -57,38 +57,38 @@ You can mark execution phases using `phase-start` and `phase-end`, or pin instan
 
 ```yaml
 steps:
-  # Initial step initializes monitoring and starts the Setup phase
-  - name: Init Telemetry & Start Setup
-    uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
-    with:
-      phase-start: "Setup"
+	# Initial step initializes monitoring and starts the Setup phase
+	- name: Init Telemetry & Start Setup
+		uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
+		with:
+			phase-start: "Setup"
 
-  - name: Restore cache
-    run: npm ci
+	- name: Restore cache
+		run: npm ci
 
-  # Mark an instantaneous milestone
-  - name: Milestone Cache Restored
-    id: milestone-cache
-    uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
-    with:
-      milestone: "Cache Restored"
+	# Mark an instantaneous milestone
+	- name: Milestone Cache Restored
+		id: milestone-cache
+		uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
+		with:
+			milestone: "Cache Restored"
 
-  # Transition from Setup to Build phase
-  - name: End Setup & Start Build
-    id: phase-build
-    uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
-    with:
-      phase-end: "Setup"
-      phase-start: "Build"
+	# Transition from Setup to Build phase
+	- name: End Setup & Start Build
+		id: phase-build
+		uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
+		with:
+			phase-end: "Setup"
+			phase-start: "Build"
 
-  - name: Build workload
-    run: npm run build
+	- name: Build workload
+		run: npm run build
 
-  # Complete Build phase
-  - name: End Build
-    uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
-    with:
-      phase-end: "Build"
+	# Complete Build phase
+	- name: End Build
+		uses: Malix-Labs/GitHub-Action_Runner-Fetch@v1.0.0
+		with:
+			phase-end: "Build"
 ```
 
 ## Inputs
@@ -156,18 +156,18 @@ Downstream steps in the same job can read discrete Markdown tables, full Markdow
 
 ```yaml
 - name: Post Performance Comment to Pull Request
-  if: always()
-  uses: actions/github-script@v7
-  with:
-    script: |
-      const table = `${{ steps.fetch.outputs.summary_table }}`;
-      const chart = `${{ steps.fetch.outputs.resource_chart_mermaid }}`;
-      github.rest.issues.createComment({
-        issue_number: context.issue.number,
-        owner: context.repo.owner,
-        repo: context.repo.repo,
-        body: `### Runner Telemetry\n\n${table}\n\n${chart}`
-      });
+	if: always()
+	uses: actions/github-script@v7
+	with:
+		script: |
+			const table = `${{ steps.fetch.outputs.summary_table }}`;
+			const chart = `${{ steps.fetch.outputs.resource_chart_mermaid }}`;
+			github.rest.issues.createComment({
+				issue_number: context.issue.number,
+				owner: context.repo.owner,
+				repo: context.repo.repo,
+				body: `### Runner Telemetry\n\n${table}\n\n${chart}`
+			});
 ```
 
 ### Asynchronous CLI and API Access

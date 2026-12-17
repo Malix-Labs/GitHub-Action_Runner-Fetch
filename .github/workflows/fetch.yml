@@ -9,8 +9,12 @@ on:
   schedule:
     - cron: '0 0 * * 4' # after every weekly runners-images release (https://github.com/actions/runner-images/releases)
 
+permissions: {}
+
 jobs:
   inspect-runner:
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -38,9 +42,11 @@ jobs:
 
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - id: runner-fetch
-        uses: ./
+        uses: ./ # zizmor: ignore[self-repository]
         with:
           monitor-disk: true
           monitor-swap: true
