@@ -11,8 +11,13 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   inspect-runner:
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
