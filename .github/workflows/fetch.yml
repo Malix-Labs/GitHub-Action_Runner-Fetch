@@ -41,7 +41,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - id: runner-fetch
-        uses: $/ # zizmor: ignore[self-repository]
+        uses: $/
         with:
           monitor-disk: true
           monitor-swap: true
